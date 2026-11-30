@@ -9,6 +9,7 @@
 
 | Titre | Slug / Fichier | Mot-clé principal | Date création | Statut |
 |---|---|---|---|---|
+| Nue-propriété : transmettre son patrimoine immobilier | `/blog/nue-propriete-transmission-immobiliere-fiscalite` | usufruit nue-propriété avantage fiscal | 2026-11 | ✅ Publié (auto Agent SEO) |
 | Retraite micro-entrepreneur : économies d'impôt 2026 | `/blog/retraite-micro-entrepreneur-economies-impot-2026` | micro-entrepreneur retraite cotisation déductible | 2026-11 | ✅ Publié (auto Agent SEO) |
 | Épargne salariale : l'oublié du patrimoine des cadres | `/blog/epargne-salariale-actionnariat-cadre-patrimoine` | plan épargne entreprise fiscalité 2026 | 2026-11 | ✅ Publié (auto Agent SEO) |
 | Retraite micro-entrepreneur et profession libérale : construire votre avenir | `/blog/retraite-micro-entrepreneur-profession-liberale` | retraite indépendant 2026 | 2026-10 | ✅ Publié (auto Agent SEO) |
