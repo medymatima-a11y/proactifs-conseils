@@ -766,6 +766,21 @@
           "url": "/blog"
         }
       ]
+    },
+    {
+      "file": "blog/nue-propriete-transmission-immobiliere-fiscalite.html",
+      "url": "/blog/nue-propriete-transmission-immobiliere-fiscalite",
+      "label": "Nue-propriété : transmettre son patrimoine immobilier",
+      "trail": [
+        {
+          "label": "Accueil",
+          "url": "/"
+        },
+        {
+          "label": "Blog",
+          "url": "/blog"
+        }
+      ]
     }
   ]
 }
