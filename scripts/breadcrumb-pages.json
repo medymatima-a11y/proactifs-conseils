@@ -781,6 +781,21 @@
           "url": "/blog"
         }
       ]
+    },
+    {
+      "file": "blog/retraite-progressive-2026-optimiser-retraite-travail.html",
+      "url": "/blog/retraite-progressive-2026-optimiser-retraite-travail",
+      "label": "Retraite progressive 2026 : travail et retraite optimisés",
+      "trail": [
+        {
+          "label": "Accueil",
+          "url": "/"
+        },
+        {
+          "label": "Blog",
+          "url": "/blog"
+        }
+      ]
     }
   ]
 }
