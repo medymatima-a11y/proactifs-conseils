@@ -6,7 +6,7 @@
    - ProactifsEstim.bindTypeFields(root, getType) → champs maison/appart
    ============================================================ */
 (function () {
-  var CALENDLY = 'https://calendly.com/gestionnairedepatrimoine/point-conseils-web';
+  var RDV_URL = '/rendez-vous'; // destination centralisée dans vercel.json
 
   var css = '' +
     '.estim-result{text-align:center;padding:8px 0 4px}' +
@@ -77,7 +77,7 @@
           'Il ne tient pas compte de tout ce qui fait la valeur réelle de votre bien (luminosité, vue, travaux, copropriété…). ' +
           'Nous vous recontactons sous 24/48h pour l\'affiner lors d\'une visite.</p>' +
         '<div class="estim-result-actions">' +
-          '<a class="btn-primary" href="' + CALENDLY + '" target="_blank" rel="noopener">Prendre rendez-vous</a>' +
+          '<a class="btn-primary" href="' + RDV_URL + '" target="_blank" rel="noopener">Prendre rendez-vous</a>' +
           '<button type="button" class="btn-outline" data-estim-reset>Nouvelle estimation</button>' +
         '</div>' +
       '</div>';

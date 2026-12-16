@@ -225,6 +225,11 @@
   ],
   "redirects": [
     {
+      "source": "/rendez-vous",
+      "destination": "https://calendly.com/gestionnairedepatrimoine/decouverte",
+      "permanent": false
+    },
+    {
       "source": "/courtage-credit-immobilier",
       "destination": "/pret-immobilier",
       "permanent": true

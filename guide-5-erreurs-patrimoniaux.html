@@ -1237,7 +1237,20 @@
     // Redirection vers notre page de remerciement : le PDF y est servi
     // directement depuis /files/, sans dépendance à un tunnel externe et sans
     // faire sortir l'email du visiteur du domaine.
-    window.location.href = '/merci-guide';
+    // La campagne suit le visiteur : paramètres utm_* seulement, jamais le reste.
+    var campagne = '';
+    /* campagne:debut */
+    try {
+      var entrants = new URLSearchParams(window.location.search);
+      var suivi = new URLSearchParams();
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (cle) {
+        var v = entrants.get(cle);
+        if (v && /^[A-Za-z0-9._ -]{1,100}$/.test(v)) suivi.set(cle, v);
+      });
+      if (suivi.toString()) campagne = '?' + suivi.toString();
+    } catch (e) { /* sans suivi plutôt que sans redirection */ }
+    /* campagne:fin */
+    window.location.href = '/merci-guide' + campagne;
   }
 </script>
 <script src="/assets/js/subscribe-captcha.js" defer></script>

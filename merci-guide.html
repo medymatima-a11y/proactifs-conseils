@@ -182,39 +182,50 @@
     font-size: 10px; letter-spacing: .5px;
   }
 
-  /* ── CALENDLY SECTION ── */
-  .calendly-section {
+  /* ── RENDEZ-VOUS SECTION ── */
+  .rdv-section {
     background: var(--forest3);
     border-top: 1px solid rgba(201,168,76,.15);
     border-bottom: 1px solid rgba(201,168,76,.15);
     padding: 64px 24px;
   }
-  .calendly-header {
+  .rdv-header {
     text-align: center; margin-bottom: 40px;
   }
-  .calendly-header .badge {
+  .rdv-header .badge {
     font-family: 'DM Mono', monospace;
     font-size: 10px; letter-spacing: 2px;
     color: var(--gold); text-transform: uppercase;
     margin-bottom: 12px;
   }
-  .calendly-header h2 {
+  .rdv-header h2 {
     font-family: 'Fraunces', serif;
     font-size: clamp(24px, 3.5vw, 36px);
     font-weight: 700; color: var(--white);
     line-height: 1.2; margin-bottom: 10px;
   }
-  .calendly-header h2 em { font-style: italic; color: var(--gold-l); font-weight: 400; }
-  .calendly-header p {
+  .rdv-header h2 em { font-style: italic; color: var(--gold-l); font-weight: 400; }
+  .rdv-header p {
     font-size: 15px; font-weight: 300;
     color: var(--grey-l); line-height: 1.65;
     max-width: 500px; margin: 0 auto;
   }
-  .calendly-embed {
-    max-width: 900px; margin: 0 auto;
-    border-radius: 8px; overflow: hidden;
-    border: 1px solid rgba(201,168,76,.15);
+  .btn-rdv {
+    display: inline-block; max-width: 100%;
+    background: var(--gold); color: var(--forest);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 700;
+    padding: 16px 32px; border-radius: 4px;
+    text-decoration: none; text-align: center;
+    transition: background .2s, transform .15s, box-shadow .2s;
   }
+  .btn-rdv:hover {
+    background: var(--gold-l);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(201,168,76,.3);
+  }
+  .btn-rdv:focus-visible { outline: 3px solid var(--ivory); outline-offset: 3px; }
+  .rdv-action { text-align: center; }
 
   /* ── ABOUT STRIP ── */
   .about-strip {
@@ -365,9 +376,9 @@
   </p>
 </section>
 
-<!-- CALENDLY -->
-<section class="calendly-section">
-  <div class="calendly-header">
+<!-- RENDEZ-VOUS -->
+<section class="rdv-section">
+  <div class="rdv-header">
     <p class="badge">Étape suivante</p>
     <h2>Réservez votre<br><em>bilan patrimonial sur mesure</em></h2>
     <p>
@@ -375,11 +386,8 @@
       On identifie ensemble les leviers qui s'appliquent à votre cas.
     </p>
   </div>
-  <div class="calendly-embed">
-    <div class="calendly-inline-widget"
-         data-url="https://calendly.com/gestionnairedepatrimoine/decouverte?hide_gdpr_banner=1&background_color=0F2A1E&text_color=FAFAF7&primary_color=C9A84C"
-         style="min-width:320px; height:700px;">
-    </div>
+  <div class="rdv-action">
+    <a class="btn-rdv" id="btnRdv" href="/rendez-vous?utm_source=proactifsconseils&amp;utm_medium=site&amp;utm_campaign=guide-5-erreurs">Prendre rendez-vous</a>
   </div>
 </section>
 
@@ -419,8 +427,22 @@
   <p class="footer-note">54 Rue du Bournard, 92700 Colombes · CIF enregistré AMF</p>
 </footer>
 
-<!-- Calendly widget script -->
-<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<!-- Si le visiteur est arrivé avec une campagne (utm_*), elle suit jusqu'à la
+     prise de rendez-vous à la place de la valeur par défaut. -->
+<script id="rdv-suivi">
+  (function () {
+    try {
+      var entrants = new URLSearchParams(window.location.search);
+      var suivi = new URLSearchParams();
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (cle) {
+        var v = entrants.get(cle);
+        if (v && /^[A-Za-z0-9._ -]{1,100}$/.test(v)) suivi.set(cle, v);
+      });
+      if (!suivi.has('utm_source')) return;
+      document.getElementById('btnRdv').setAttribute('href', '/rendez-vous?' + suivi.toString());
+    } catch (e) { /* le lien par défaut reste en place */ }
+  })();
+</script>
 
 <!-- Conversion du parcours « guide 5 erreurs » ──────────────────────────────
      Le formulaire dépose un marqueur à usage unique avant de rediriger ici ;
